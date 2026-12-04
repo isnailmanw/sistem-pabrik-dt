@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Pengiriman — CV. Dua Udang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-dua-udang.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/responsive.css?v=3">
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+      <header id="appHeader" class="top-header"></header>
+
+      <main class="page-content">
+        <div id="jadwalStatusTabs" class="segmented-tabs" role="group" aria-label="Filter status pengiriman"></div>
+
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="searchJadwal" class="form-control" placeholder="Cari nomor pesanan atau pembeli" aria-label="Cari jadwal pengiriman">
+            </div>
+            <input type="date" id="filterTanggalJadwal" class="form-control" style="width: auto;" aria-label="Filter tanggal pengiriman">
+            <button type="button" id="btnResetJadwalFilter" class="btn btn-secondary btn-sm">Tampilkan Semua</button>
+          </div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Jadwal Pengiriman</h3>
+              <p class="panel-subtitle" id="jadwalCountLabel"></p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal Pengiriman</th>
+                  <th>No. Pesanan</th>
+                  <th>Pembeli</th>
+                  <th>Alamat Tujuan</th>
+                  <th>Status</th>
+                  <th id="jadwalActionHeader">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="jadwalTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="jadwalEditModal" class="modal-backdrop">
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="jadwalModalTitle">
+      <div class="modal-header">
+        <h3 id="jadwalModalTitle">Atur Jadwal Pengiriman</h3>
+        <button type="button" class="btn-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="jadwalEditForm" novalidate>
+        <div class="modal-body">
+          <input type="hidden" id="jadwalOrderId">
+          <div class="form-stack">
+            <div class="form-group">
+              <label for="jadwalOrderInfo">Pesanan</label>
+              <input type="text" id="jadwalOrderInfo" class="form-control" readonly>
+            </div>
+            <div class="form-group">
+              <label for="jadwalDateInput">Tanggal Pengiriman <span class="required-mark">*</span></label>
+              <input type="date" id="jadwalDateInput" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="jadwalStatusInput">Status Pengiriman</label>
+              <select id="jadwalStatusInput" class="form-control">
+                <option value="Menunggu">Menunggu</option>
+                <option value="Dalam Persiapan">Dalam Persiapan</option>
+                <option value="Dikirim">Dikirim</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <script src="../js/storage.js?v=3"></script>
+  <script src="../js/auth.js?v=3"></script>
+  <script src="../js/ui.js?v=3"></script>
+  <script src="../js/jadwal.js?v=3"></script>
+</body>
+</html>

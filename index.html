@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV. Dua Udang — Sistem Informasi Operasional Pabrik</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-dua-udang.svg">
+  <link rel="stylesheet" href="css/style.css?v=3">
+</head>
+<body>
+  <noscript>Aktifkan JavaScript pada browser untuk membuka sistem ini.</noscript>
+  <script src="js/storage.js?v=3"></script>
+  <script src="js/auth.js?v=3"></script>
+  <script>
+    (function () {
+      var session = window.AuthAPI.getSession();
+      if (session && session.role) {
+        window.location.replace(window.AuthAPI.getHomeUrl(session.role, ''));
+      } else {
+        window.location.replace('login.html');
+      }
+    })();
+  </script>
+</body>
+</html>

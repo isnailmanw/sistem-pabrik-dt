@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Pesanan — CV. Dua Udang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-dua-udang.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/responsive.css?v=3">
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+      <header id="appHeader" class="top-header"></header>
+
+      <main class="page-content">
+        <div id="pesananStatusTabs" class="segmented-tabs" role="group" aria-label="Filter status pesanan"></div>
+
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="searchPesanan" class="form-control" placeholder="Cari nomor pesanan, pembeli, atau barang" aria-label="Cari pesanan">
+            </div>
+          </div>
+          <button type="button" id="btnAddPesanan" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Tambah Pesanan</span></button>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Daftar Pesanan</h3>
+              <p class="panel-subtitle" id="pesananCountLabel"></p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>No. Pesanan</th>
+                  <th>Tanggal</th>
+                  <th>Pembeli</th>
+                  <th>Barang dan Jumlah</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="pesananTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="pesananFormModal" class="modal-backdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pesananModalTitle">
+      <div class="modal-header">
+        <h3 id="pesananModalTitle">Tambah Pesanan</h3>
+        <button type="button" class="btn-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="pesananForm" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="pesananPembeliSelect">Pembeli <span class="required-mark">*</span></label>
+              <select id="pesananPembeliSelect" class="form-control" required></select>
+              <span class="form-hint">Pembeli belum terdaftar? <a href="pembeli.html?tambah=1">Tambah pembeli dahulu</a>.</span>
+            </div>
+            <div class="form-group">
+              <label for="pesananTanggalInput">Tanggal Pesanan <span class="required-mark">*</span></label>
+              <input type="date" id="pesananTanggalInput" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="pesananJadwalInput">Tanggal Pengiriman</label>
+              <input type="date" id="pesananJadwalInput" class="form-control">
+            </div>
+            <div class="form-group full-width">
+              <label for="pesananBarangInput">Nama Barang <span class="required-mark">*</span></label>
+              <input type="text" id="pesananBarangInput" class="form-control" placeholder="Contoh: Sapu Ijuk Cap Dua Udang" required>
+            </div>
+            <div class="form-group">
+              <label for="pesananJumlahInput">Jumlah <span class="required-mark">*</span></label>
+              <input type="number" id="pesananJumlahInput" class="form-control" min="1" placeholder="Contoh: 20" required>
+            </div>
+            <div class="form-group">
+              <label for="pesananSatuanInput">Satuan <span class="required-mark">*</span></label>
+              <select id="pesananSatuanInput" class="form-control" required>
+                <option value="Karung">Karung</option>
+                <option value="Lusin">Lusin</option>
+                <option value="Pcs">Pcs</option>
+                <option value="Karton">Karton</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pesananJenisKirimInput">Cara Pengiriman</label>
+              <select id="pesananJenisKirimInput" class="form-control">
+                <option value="Truk Luar Kota">Truk Luar Kota</option>
+                <option value="Ambil di Pabrik">Ambil di Pabrik</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="pesananNilaiInput">Nilai Pesanan (Rp)</label>
+              <input type="number" id="pesananNilaiInput" class="form-control" min="0" placeholder="Contoh: 2500000">
+            </div>
+            <div class="form-group full-width">
+              <label for="pesananCatatanInput">Catatan</label>
+              <input type="text" id="pesananCatatanInput" class="form-control" placeholder="Contoh: Dikemas per 25 pcs">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+  <div id="pesananDetailModal" class="modal-backdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="pesananDetailTitle">
+      <div class="modal-header">
+        <h3 id="pesananDetailTitle">Detail Pesanan</h3>
+        <button type="button" class="btn-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" id="pesananDetailBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js?v=3"></script>
+  <script src="../js/auth.js?v=3"></script>
+  <script src="../js/ui.js?v=3"></script>
+  <script src="../js/pesanan.js?v=3"></script>
+</body>
+</html>

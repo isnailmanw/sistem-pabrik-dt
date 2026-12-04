@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CV. Dua Udang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-dua-udang.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/responsive.css?v=3">
+</head>
+<body data-dashboard-mode="admin">
+  <div class="app-layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+      <header id="appHeader" class="top-header"></header>
+
+      <main class="page-content">
+        <div class="page-actions">
+          <div class="greeting">
+            <h3 id="greetingTitle">Selamat datang</h3>
+            <p id="greetingDate"></p>
+          </div>
+          <div class="quick-actions">
+            <a href="pesanan.html?tambah=1" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Tambah Pesanan</span></a>
+            <a href="pembeli.html?tambah=1" class="btn btn-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Tambah Pembeli</span></a>
+            <a href="barang-masuk.html?tambah=1" class="btn btn-secondary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Catat Barang Masuk</span></a>
+          </div>
+        </div>
+
+        <section class="stats-grid" id="adminStatsGrid" aria-label="Ringkasan operasional"></section>
+
+        <section class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Pesanan Terbaru</h3>
+                <p class="panel-subtitle">5 pesanan terakhir yang dicatat</p>
+              </div>
+              <a href="pesanan.html" class="btn btn-secondary btn-sm">Lihat Semua</a>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No. Pesanan</th>
+                    <th>Pembeli</th>
+                    <th>Barang</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminRecentOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Perlu Diperhatikan</h3>
+                <p class="panel-subtitle">Pengiriman dan pengecekan barang</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <ul id="adminAttentionList" class="attention-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Status Pesanan</h3>
+                <p class="panel-subtitle">Jumlah pesanan pada setiap tahap</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="statusBars" class="status-bars"></div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Aktivitas Terbaru</h3>
+                <p class="panel-subtitle">Catatan perubahan data terakhir</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <ul id="activityList" class="activity-list"></ul>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/storage.js?v=3"></script>
+  <script src="../js/auth.js?v=3"></script>
+  <script src="../js/ui.js?v=3"></script>
+  <script src="../js/dashboard.js?v=3"></script>
+</body>
+</html>

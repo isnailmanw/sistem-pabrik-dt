@@ -1,0 +1,119 @@
+/* ==========================================================================
+   CV. Dua Udang — Tampilan untuk laptop kecil, tablet, dan layar sempit
+   ========================================================================== */
+
+@media (max-width: 1080px) {
+  .dashboard-grid,
+  .profile-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar {
+    transform: translateX(-100%);
+  }
+
+  .sidebar.open {
+    transform: translateX(0);
+    box-shadow: var(--shadow-pop);
+  }
+
+  .sidebar-overlay.open {
+    display: block;
+  }
+
+  .main-wrapper {
+    margin-left: 0;
+  }
+
+  .btn-menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .top-header {
+    padding: 10px 16px;
+  }
+
+  .page-content {
+    padding: 18px 16px 36px;
+  }
+
+  .readonly-pill {
+    display: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .header-profile-meta {
+    display: none;
+  }
+
+  .page-title-group p {
+    display: none;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stat-card {
+    padding: 14px;
+    gap: 10px;
+  }
+
+  .stat-icon {
+    display: none;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .verif-reference-card {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-list {
+    grid-template-columns: 1fr;
+    gap: 2px 0;
+  }
+
+  .detail-label {
+    margin-top: 8px;
+  }
+
+  .search-box {
+    max-width: 100%;
+    min-width: 100%;
+  }
+
+  select.form-control,
+  .toolbar-filters .form-control {
+    width: 100%;
+  }
+
+  .toolbar > .btn {
+    width: 100%;
+  }
+
+  .quick-actions .btn {
+    flex: 1 1 100%;
+  }
+
+  .modal-footer {
+    flex-direction: column-reverse;
+  }
+
+  .modal-footer .btn {
+    width: 100%;
+  }
+
+  .toast-container {
+    left: 12px;
+    right: 12px;
+    max-width: none;
+  }
+}

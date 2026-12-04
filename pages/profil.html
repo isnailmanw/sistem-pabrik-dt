@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profil — CV. Dua Udang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-dua-udang.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/responsive.css?v=3">
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+      <header id="appHeader" class="top-header"></header>
+
+      <main class="page-content">
+        <div class="profile-grid">
+          <section class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Data Akun</h3>
+            </div>
+            <div class="panel-body">
+              <div class="profile-head">
+                <div class="user-avatar" id="profileAvatar"></div>
+                <div>
+                  <strong id="profileName"></strong>
+                  <span id="profileRole"></span>
+                </div>
+              </div>
+              <form id="nameForm" class="form-stack" novalidate>
+                <div class="form-group">
+                  <label for="usernameView">Username</label>
+                  <input type="text" id="usernameView" class="form-control" readonly>
+                </div>
+                <div class="form-group">
+                  <label for="nameInput">Nama Lengkap</label>
+                  <input type="text" id="nameInput" class="form-control" placeholder="Masukkan nama lengkap" required>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary">Simpan Nama</button>
+                </div>
+              </form>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">Ganti Password</h3>
+            </div>
+            <div class="panel-body">
+              <form id="passwordForm" class="form-stack" novalidate>
+                <div class="form-group">
+                  <label for="oldPasswordInput">Password Saat Ini</label>
+                  <input type="password" id="oldPasswordInput" class="form-control" placeholder="Masukkan password saat ini" autocomplete="current-password" required>
+                </div>
+                <div class="form-group">
+                  <label for="newPasswordInput">Password Baru</label>
+                  <input type="password" id="newPasswordInput" class="form-control" placeholder="Minimal 6 karakter" autocomplete="new-password" required>
+                </div>
+                <div class="form-group">
+                  <label for="confirmPasswordInput">Ulangi Password Baru</label>
+                  <input type="password" id="confirmPasswordInput" class="form-control" placeholder="Ketik ulang password baru" autocomplete="new-password" required>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-primary">Simpan Password</button>
+                </div>
+              </form>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/storage.js?v=3"></script>
+  <script src="../js/auth.js?v=3"></script>
+  <script src="../js/ui.js?v=3"></script>
+  <script src="../js/profil.js?v=3"></script>
+</body>
+</html>

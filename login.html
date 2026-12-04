@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — CV. Dua Udang | Sistem Informasi Operasional Pabrik</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo-dua-udang.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/login.css?v=3">
+  <link rel="stylesheet" href="css/responsive.css?v=3">
+</head>
+<body class="login-page">
+  <main class="login-container">
+    <section class="login-card" aria-labelledby="loginHeading">
+      <div class="login-brand">
+        <img src="assets/images/logo-dua-udang.svg" alt="Logo CV. Dua Udang">
+        <div class="company">CV. Dua Udang</div>
+        <h1 id="loginHeading">Sistem Informasi Operasional Pabrik</h1>
+      </div>
+
+      <div id="loginError" class="login-error" role="alert"></div>
+
+      <form id="loginForm" class="login-form" novalidate>
+        <div class="form-group">
+          <label for="usernameInput">Username</label>
+          <input
+            type="text"
+            id="usernameInput"
+            name="username"
+            class="form-control"
+            placeholder="Masukkan username"
+            autocomplete="username"
+            autocapitalize="none"
+            required
+          >
+        </div>
+
+        <div class="form-group">
+          <label for="passwordInput">Password</label>
+          <div class="password-wrapper">
+            <input
+              type="password"
+              id="passwordInput"
+              name="password"
+              class="form-control"
+              placeholder="Masukkan password"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" id="togglePasswordBtn" class="btn-toggle-password" aria-label="Tampilkan password" title="Tampilkan atau sembunyikan password">
+              <svg id="eyeIconOpen" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <svg id="eyeIconClosed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">Masuk</button>
+      </form>
+    </section>
+
+    <section class="account-card" aria-labelledby="accountHeading">
+      <h2 id="accountHeading">Akun untuk Masuk</h2>
+      <p>Klik salah satu akun untuk mengisi kolom login otomatis.</p>
+      <div class="account-list">
+        <button type="button" class="account-item" data-username="admin" data-password="admin123">
+          <span class="account-role">Admin</span>
+          <span class="account-cred">Username: <strong>admin</strong></span>
+          <span class="account-cred">Password: <strong>admin123</strong></span>
+        </button>
+        <button type="button" class="account-item" data-username="pimpinan" data-password="pimpinan123">
+          <span class="account-role">Pimpinan</span>
+          <span class="account-cred">Username: <strong>pimpinan</strong></span>
+          <span class="account-cred">Password: <strong>pimpinan123</strong></span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/storage.js?v=3"></script>
+  <script src="js/auth.js?v=3"></script>
+  <script>
+    (function () {
+      var existing = window.AuthAPI.getSession();
+      if (existing && existing.role) {
+        window.location.replace(window.AuthAPI.getHomeUrl(existing.role, ''));
+        return;
+      }
+
+      var form = document.getElementById('loginForm');
+      var usernameInput = document.getElementById('usernameInput');
+      var passwordInput = document.getElementById('passwordInput');
+      var errorBox = document.getElementById('loginError');
+      var toggleBtn = document.getElementById('togglePasswordBtn');
+      var eyeOpen = document.getElementById('eyeIconOpen');
+      var eyeClosed = document.getElementById('eyeIconClosed');
+
+      function showError(msg) {
+        errorBox.textContent = msg;
+        errorBox.classList.add('show');
+      }
+
+      function hideError() {
+        errorBox.textContent = '';
+        errorBox.classList.remove('show');
+      }
+
+      toggleBtn.addEventListener('click', function () {
+        var isHidden = passwordInput.type === 'password';
+        passwordInput.type = isHidden ? 'text' : 'password';
+        eyeOpen.style.display = isHidden ? 'none' : 'block';
+        eyeClosed.style.display = isHidden ? 'block' : 'none';
+        toggleBtn.setAttribute('aria-label', isHidden ? 'Sembunyikan password' : 'Tampilkan password');
+      });
+
+      usernameInput.addEventListener('input', hideError);
+      passwordInput.addEventListener('input', hideError);
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        hideError();
+
+        var result = window.AuthAPI.login(usernameInput.value, passwordInput.value);
+        if (!result.ok) {
+          showError(result.message);
+          return;
+        }
+
+        window.location.href = result.redirectTo;
+      });
+
+      document.querySelectorAll('.account-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          usernameInput.value = btn.getAttribute('data-username');
+          passwordInput.value = btn.getAttribute('data-password');
+          hideError();
+          passwordInput.focus();
+        });
+      });
+
+      usernameInput.focus();
+    })();
+  </script>
+</body>
+</html>

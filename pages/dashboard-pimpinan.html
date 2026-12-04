@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — CV. Dua Udang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-dua-udang.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/responsive.css?v=3">
+</head>
+<body data-dashboard-mode="pimpinan">
+  <div class="app-layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+      <header id="appHeader" class="top-header"></header>
+
+      <main class="page-content">
+        <div class="page-actions">
+          <div class="greeting">
+            <h3 id="greetingTitle">Selamat datang</h3>
+            <p id="greetingDate"></p>
+          </div>
+        </div>
+
+        <section class="stats-grid" id="pimpinanStatsGrid" aria-label="Ringkasan operasional"></section>
+
+        <section class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Pesanan Belum Dikirim</h3>
+                <p class="panel-subtitle">Pesanan yang masih menunggu atau dalam persiapan</p>
+              </div>
+              <a href="jadwal-pengiriman.html" class="btn btn-secondary btn-sm">Lihat Jadwal</a>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>No. Pesanan</th>
+                    <th>Pembeli</th>
+                    <th>Barang</th>
+                    <th>Jadwal Kirim</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="pimpinanPendingOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Status Pesanan</h3>
+                <p class="panel-subtitle">Jumlah pesanan pada setiap tahap</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <div id="statusBars" class="status-bars"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Aktivitas Terbaru</h3>
+                <p class="panel-subtitle">Catatan perubahan data terakhir</p>
+              </div>
+            </div>
+            <div class="panel-body">
+              <ul id="activityList" class="activity-list"></ul>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <h3 class="panel-title">Ringkasan Transaksi</h3>
+                <p class="panel-subtitle">Tagihan dan pembayaran</p>
+              </div>
+              <a href="riwayat-transaksi.html" class="btn btn-secondary btn-sm">Lihat Riwayat</a>
+            </div>
+            <div class="panel-body" id="pimpinanTrxSummary"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/storage.js?v=3"></script>
+  <script src="../js/auth.js?v=3"></script>
+  <script src="../js/ui.js?v=3"></script>
+  <script src="../js/dashboard.js?v=3"></script>
+</body>
+</html>

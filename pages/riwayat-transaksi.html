@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat Transaksi — CV. Dua Udang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-dua-udang.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/responsive.css?v=3">
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+      <header id="appHeader" class="top-header"></header>
+
+      <main class="page-content">
+        <div id="trxStatusTabs" class="segmented-tabs" role="group" aria-label="Filter status pembayaran"></div>
+
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="searchTransaksi" class="form-control" placeholder="Cari nomor transaksi, pesanan, atau pembeli" aria-label="Cari transaksi">
+            </div>
+            <input type="date" id="filterTanggalTransaksi" class="form-control" style="width: auto;" aria-label="Filter tanggal transaksi">
+            <button type="button" id="btnResetTrxFilter" class="btn btn-secondary btn-sm">Tampilkan Semua</button>
+          </div>
+          <div id="trxAddBtnWrap"></div>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Riwayat Transaksi</h3>
+              <p class="panel-subtitle" id="trxCountLabel"></p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>No. Pesanan</th>
+                  <th>Pembeli</th>
+                  <th>Total Tagihan</th>
+                  <th>Sudah Dibayar</th>
+                  <th>Status Pembayaran</th>
+                  <th id="trxActionHeader">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="trxTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="trxFormModal" class="modal-backdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="trxModalTitle">
+      <div class="modal-header">
+        <h3 id="trxModalTitle">Catat Transaksi</h3>
+        <button type="button" class="btn-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="trxForm" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="trxPesananSelect">Nomor Pesanan <span class="required-mark">*</span></label>
+              <select id="trxPesananSelect" class="form-control" required></select>
+              <span class="form-hint" id="trxPembeliHint"></span>
+            </div>
+            <div class="form-group">
+              <label for="trxTanggalInput">Tanggal Transaksi <span class="required-mark">*</span></label>
+              <input type="date" id="trxTanggalInput" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="trxTagihanInput">Total Tagihan (Rp) <span class="required-mark">*</span></label>
+              <input type="number" id="trxTagihanInput" class="form-control" min="0" placeholder="Terisi dari nilai pesanan" required>
+            </div>
+            <div class="form-group">
+              <label for="trxBayarInput">Sudah Dibayar (Rp) <span class="required-mark">*</span></label>
+              <input type="number" id="trxBayarInput" class="form-control" min="0" placeholder="Contoh: 2000000" required>
+            </div>
+            <div class="form-group">
+              <label for="trxSisaInput">Sisa Tagihan (Rp)</label>
+              <input type="text" id="trxSisaInput" class="form-control" readonly>
+            </div>
+            <div class="form-group full-width">
+              <label for="trxKetInput">Keterangan</label>
+              <input type="text" id="trxKetInput" class="form-control" placeholder="Contoh: Pembayaran tunai atau transfer">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+
+  <script src="../js/storage.js?v=3"></script>
+  <script src="../js/auth.js?v=3"></script>
+  <script src="../js/ui.js?v=3"></script>
+  <script src="../js/transaksi.js?v=3"></script>
+</body>
+</html>

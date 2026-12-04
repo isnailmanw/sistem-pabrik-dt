@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barang Keluar — CV. Dua Udang</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo-dua-udang.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=3">
+  <link rel="stylesheet" href="../css/responsive.css?v=3">
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="appSidebar" class="sidebar"></aside>
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <div class="main-wrapper">
+      <header id="appHeader" class="top-header"></header>
+
+      <main class="page-content">
+        <div id="bkStatusTabs" class="segmented-tabs" role="group" aria-label="Filter status pengiriman"></div>
+
+        <div class="toolbar">
+          <div class="toolbar-filters">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="search" id="searchBarangKeluar" class="form-control" placeholder="Cari pembeli, nomor pesanan, atau barang" aria-label="Cari barang keluar">
+            </div>
+          </div>
+          <button type="button" id="btnAddBarangKeluar" class="btn btn-primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg><span>Catat Barang Keluar</span></button>
+        </div>
+
+        <section class="panel">
+          <div class="panel-header">
+            <div>
+              <h3 class="panel-title">Daftar Barang Keluar</h3>
+              <p class="panel-subtitle" id="bkCountLabel"></p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Tanggal Keluar</th>
+                  <th>No. Pesanan</th>
+                  <th>Pembeli dan Tujuan</th>
+                  <th>Barang, Jumlah, dan Pengecekan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="bkTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <div id="bkFormModal" class="modal-backdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bkModalTitle">
+      <div class="modal-header">
+        <h3 id="bkModalTitle">Catat Barang Keluar</h3>
+        <button type="button" class="btn-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <form id="bkForm" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group full-width">
+              <label for="bkPesananSelect">Nomor Pesanan <span class="required-mark">*</span></label>
+              <select id="bkPesananSelect" class="form-control" required></select>
+              <span class="form-hint">Pilih pesanan, data barang akan terisi otomatis dan dicocokkan dengan pesanan.</span>
+            </div>
+
+            <div class="form-group full-width" id="bkOrderReferenceWrap" style="display: none;">
+              <div class="verif-reference-card" id="bkOrderReferenceCard"></div>
+            </div>
+
+            <div class="form-group">
+              <label for="bkTanggalInput">Tanggal Keluar <span class="required-mark">*</span></label>
+              <input type="date" id="bkTanggalInput" class="form-control" required>
+            </div>
+            <div class="form-group">
+              <label for="bkStatusInput">Status Pengiriman <span class="required-mark">*</span></label>
+              <select id="bkStatusInput" class="form-control" required>
+                <option value="Menunggu">Menunggu</option>
+                <option value="Dalam Persiapan">Dalam Persiapan</option>
+                <option value="Dikirim">Dikirim</option>
+                <option value="Selesai">Selesai</option>
+              </select>
+            </div>
+            <div class="form-group full-width">
+              <label for="bkBarangInput">Nama Barang yang Keluar <span class="required-mark">*</span></label>
+              <input type="text" id="bkBarangInput" class="form-control" placeholder="Terisi otomatis dari pesanan" required>
+            </div>
+            <div class="form-group">
+              <label for="bkJumlahInput">Jumlah <span class="required-mark">*</span></label>
+              <input type="number" id="bkJumlahInput" class="form-control" min="1" placeholder="Contoh: 20" required>
+            </div>
+            <div class="form-group">
+              <label for="bkSatuanInput">Satuan</label>
+              <input type="text" id="bkSatuanInput" class="form-control" placeholder="Karung, Lusin, Pcs">
+            </div>
+
+            <div class="form-group full-width" id="bkVerifyWrap" style="display: none;">
+              <div id="bkVerificationBox" class="alert-box warning"></div>
+              <label id="bkMismatchConfirmWrap" class="check-line" style="display: none; margin-top: 8px;">
+                <input type="checkbox" id="bkMismatchConfirm">
+                <span>Saya sudah memeriksa perbedaan ini dan tetap ingin menyimpan.</span>
+              </label>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="bkTujuanInput">Tujuan Pengiriman <span class="required-mark">*</span></label>
+              <input type="text" id="bkTujuanInput" class="form-control" placeholder="Terisi otomatis dari alamat pembeli" required>
+            </div>
+            <div class="form-group full-width">
+              <label for="bkKetInput">Keterangan</label>
+              <input type="text" id="bkKetInput" class="form-control" placeholder="Contoh: Nama sopir atau nomor truk">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-close-modal>Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+  <div id="bkDetailModal" class="modal-backdrop">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="bkDetailTitle">
+      <div class="modal-header">
+        <h3 id="bkDetailTitle">Detail Barang Keluar</h3>
+        <button type="button" class="btn-close" data-close-modal aria-label="Tutup">&times;</button>
+      </div>
+      <div class="modal-body" id="bkDetailBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close-modal>Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js?v=3"></script>
+  <script src="../js/auth.js?v=3"></script>
+  <script src="../js/ui.js?v=3"></script>
+  <script src="../js/barang-keluar.js?v=3"></script>
+</body>
+</html>

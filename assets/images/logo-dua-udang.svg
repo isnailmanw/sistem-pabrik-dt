@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" aria-label="Logo CV. Dua Udang">
+  <!-- Lingkaran bingkai -->
+  <circle cx="60" cy="60" r="56" stroke="#1E140E" stroke-width="4" fill="#FBF6EF"/>
+  <circle cx="60" cy="60" r="50" stroke="#B5562E" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Sapu ijuk di tengah -->
+  <g stroke="#1E140E" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Gagang sapu -->
+    <line x1="60" y1="16" x2="60" y2="62" stroke-width="4.5"/>
+    <!-- Ikatan pengikat sapu -->
+    <rect x="52" y="58" width="16" height="7" rx="2" fill="#B5562E" stroke="#1E140E" stroke-width="2.2"/>
+    <!-- Kipas ijuk sapu -->
+    <path d="M52 65 L40 98 L80 98 L68 65 Z" fill="#3D2B1F" stroke="#1E140E" stroke-width="2.5"/>
+    <line x1="56" y1="68" x2="49" y2="97" stroke="#FBF6EF" stroke-width="1.4"/>
+    <line x1="60" y1="68" x2="60" y2="97" stroke="#FBF6EF" stroke-width="1.4"/>
+    <line x1="64" y1="68" x2="71" y2="97" stroke="#FBF6EF" stroke-width="1.4"/>
+  </g>
+
+  <!-- Udang kiri menghadap ke tengah -->
+  <g fill="#1E140E">
+    <path d="M22 66 C18 52 24 37 36 33 C40 32 42 36 38 39 C31 42 28 52 30 62 C31 66 36 69 40 67 C42 66 44 69 41 72 C35 76 25 74 22 66 Z"/>
+    <path d="M26 71 L18 81 L25 80 L28 74 Z"/>
+    <path d="M37 33 C34 25 27 21 20 22" stroke="#1E140E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M39 35 C38 27 32 23 26 24" stroke="#1E140E" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <circle cx="34" cy="37" r="1.5" fill="#FBF6EF"/>
+  </g>
+
+  <!-- Udang kanan menghadap ke tengah -->
+  <g fill="#1E140E">
+    <path d="M98 66 C102 52 96 37 84 33 C80 32 78 36 82 39 C89 42 92 52 90 62 C89 66 84 69 80 67 C78 66 76 69 79 72 C85 76 95 74 98 66 Z"/>
+    <path d="M94 71 L102 81 L95 80 L92 74 Z"/>
+    <path d="M83 33 C86 25 93 21 100 22" stroke="#1E140E" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+    <path d="M81 35 C82 27 88 23 94 24" stroke="#1E140E" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+    <circle cx="86" cy="37" r="1.5" fill="#FBF6EF"/>
+  </g>
+</svg>
+
